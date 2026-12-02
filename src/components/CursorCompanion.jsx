@@ -73,6 +73,7 @@ function getMessage(target) {
 
 export default function CursorCompanion() {
   const robotRef = useRef(null)
+  const bubbleRef = useRef(null)
   const pointerRef = useRef({ x: -120, y: -120 })
   const positionRef = useRef({ x: -120, y: -120, vx: 0, vy: 0 })
   const frameRef = useRef(0)
@@ -104,6 +105,12 @@ export default function CursorCompanion() {
       const tilt = Math.max(-13, Math.min(13, position.vx * 0.9))
       if (robotRef.current) {
         robotRef.current.style.transform = `translate3d(${position.x + 22}px, ${position.y + 18}px, 0) rotate(${tilt}deg)`
+      }
+      if (bubbleRef.current) {
+        const bubbleX = Math.max(12, Math.min(window.innerWidth - 236, position.x + 54))
+        const bubbleY = Math.max(12, Math.min(window.innerHeight - 90, position.y + 22))
+        bubbleRef.current.style.left = `${bubbleX}px`
+        bubbleRef.current.style.top = `${bubbleY}px`
       }
 
       frameRef.current = window.requestAnimationFrame(animate)
@@ -155,7 +162,7 @@ export default function CursorCompanion() {
       window.cancelAnimationFrame(frameRef.current)
       window.clearTimeout(hideTimerRef.current)
     }
-  }, [visible])
+  }, [])
 
   return (
     <div className="cursor-companion" aria-hidden="true">
@@ -171,7 +178,7 @@ export default function CursorCompanion() {
         <span className="companion-thruster companion-thruster-left" />
         <span className="companion-thruster companion-thruster-right" />
       </div>
-      <div className={`companion-bubble ${visible && message ? 'is-visible' : ''}`}>
+      <div ref={bubbleRef} className={`companion-bubble ${visible && message ? 'is-visible' : ''}`}>
         <span className="companion-bubble-label">QUASAR // GUIDE</span>
         <span>{message || 'Systems online. Following your lead.'}</span>
       </div>
