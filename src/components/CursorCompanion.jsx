@@ -119,7 +119,6 @@ export default function CursorCompanion() {
     function handlePointerMove(event) {
       if (event.pointerType !== 'mouse') return
       pointerRef.current = { x: event.clientX, y: event.clientY }
-      if (!visible) setVisible(true)
     }
 
     function handlePointerOver(event) {
