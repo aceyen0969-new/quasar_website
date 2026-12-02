@@ -98,6 +98,37 @@ export default function CursorCompanion() {
   const [emotion, setEmotion] = useState('idle')
   const [blinking, setBlinking] = useState(false)
   const [pose, setPose] = useState('hover')
+  const [presenterVisible, setPresenterVisible] = useState(true)
+
+  useEffect(() => {
+    const mobile = window.matchMedia('(max-width: 760px), (pointer: coarse)')
+    const viewport = window.visualViewport
+
+    function updatePresenter() {
+      const active = document.activeElement
+      const typing = active instanceof HTMLElement && (
+        active.isContentEditable ||
+        ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName)
+      )
+      const keyboardOpen = viewport && window.innerHeight - viewport.height > 120
+      setPresenterVisible(mobile.matches && !typing && !keyboardOpen)
+    }
+
+    updatePresenter()
+    mobile.addEventListener('change', updatePresenter)
+    viewport?.addEventListener('resize', updatePresenter)
+    document.addEventListener('focusin', updatePresenter)
+    document.addEventListener('focusout', updatePresenter)
+    window.addEventListener('resize', updatePresenter)
+
+    return () => {
+      mobile.removeEventListener('change', updatePresenter)
+      viewport?.removeEventListener('resize', updatePresenter)
+      document.removeEventListener('focusin', updatePresenter)
+      document.removeEventListener('focusout', updatePresenter)
+      window.removeEventListener('resize', updatePresenter)
+    }
+  }, [])
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -277,6 +308,29 @@ export default function CursorCompanion() {
       <div ref={bubbleRef} className={`companion-bubble ${visible && message ? 'is-visible' : ''}`}>
         <span className="companion-bubble-label">QUASAR // GUIDE</span>
         <span>{message || 'Systems online. Following your lead.'}</span>
+      </div>
+      <div className={`mobile-presenter ${presenterVisible ? 'is-visible' : ''}`}>
+        <div className="mobile-presenter-heading">
+          <span className="mobile-presenter-status" />
+          <span>QUASAR LIVE</span>
+        </div>
+        <div className="mobile-presenter-robot">
+          <span className="mobile-presenter-antenna" />
+          <span className="mobile-presenter-head">
+            <i className="mobile-presenter-eye mobile-presenter-eye-left" />
+            <i className="mobile-presenter-eye mobile-presenter-eye-right" />
+            <i className="mobile-presenter-mouth" />
+          </span>
+          <span className="mobile-presenter-neck" />
+          <span className="mobile-presenter-body">
+            <i className="mobile-presenter-core" />
+          </span>
+          <span className="mobile-presenter-arm mobile-presenter-arm-left" />
+          <span className="mobile-presenter-arm mobile-presenter-arm-right" />
+          <span className="mobile-presenter-hand mobile-presenter-hand-left" />
+          <span className="mobile-presenter-hand mobile-presenter-hand-right" />
+        </div>
+        <span className="mobile-presenter-caption">Here to help</span>
       </div>
     </div>
   )
