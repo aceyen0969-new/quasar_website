@@ -99,18 +99,18 @@ export default function CursorCompanion() {
       const pointer = pointerRef.current
       const dx = pointer.x - position.x
       const dy = pointer.y - position.y
-      position.vx = (position.vx + dx * 0.075) * 0.78
-      position.vy = (position.vy + dy * 0.075) * 0.78
+      position.vx = (position.vx + dx * 0.035) * 0.84
+      position.vy = (position.vy + dy * 0.035) * 0.84
       position.x += position.vx
       position.y += position.vy
 
-      const tilt = Math.max(-13, Math.min(13, position.vx * 0.9))
+      const tilt = Math.max(-8, Math.min(8, position.vx * 0.45))
       if (robotRef.current) {
-        robotRef.current.style.transform = `translate3d(${position.x + 22}px, ${position.y + 18}px, 0) rotate(${tilt}deg)`
+        robotRef.current.style.transform = `translate3d(${position.x + 50}px, ${position.y + 30}px, 0) rotate(${tilt}deg)`
       }
       if (bubbleRef.current) {
-        const bubbleX = Math.max(12, Math.min(window.innerWidth - 236, position.x + 54))
-        const bubbleY = Math.max(12, Math.min(window.innerHeight - 90, position.y + 22))
+        const bubbleX = Math.max(12, Math.min(window.innerWidth - 236, position.x + 82))
+        const bubbleY = Math.max(12, Math.min(window.innerHeight - 90, position.y + 36))
         bubbleRef.current.style.left = `${bubbleX}px`
         bubbleRef.current.style.top = `${bubbleY}px`
       }
