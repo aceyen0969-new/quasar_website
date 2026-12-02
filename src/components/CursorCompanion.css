@@ -860,12 +860,17 @@
 
 @media (max-width: 760px) {
   .mobile-presenter {
-    left: max(8px, env(safe-area-inset-left));
-    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 50%;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(8px) scale(.96);
+  }
+
+  .mobile-presenter.is-visible {
+    transform: translateX(-50%) translateY(0) scale(1);
   }
 
   .chat-composer-wrap {
-    padding-left: 108px;
+    padding-left: 0;
   }
 }
 
@@ -887,4 +892,17 @@
 .mobile-presenter:focus-visible {
   outline: 2px solid #8ceafa;
   outline-offset: 3px;
+}
+
+
+@media (max-width: 760px) {
+  .mobile-presenter {
+    width: 96px;
+    height: 124px;
+    padding-bottom: 3px;
+  }
+
+  .mobile-presenter-robot {
+    margin-top: 4px;
+  }
 }
