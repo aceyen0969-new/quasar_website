@@ -39,11 +39,17 @@ const messages = {
     'I have mapped approximately 12 pixels of this universe.',
     'Choose a destination. I will supervise.',
   ],
-  default: [
-    'Systems online. Following your lead.',
-    'Just keeping an eye on the interface.',
-    'Beep boop. Carry on.',
-  ],
+}
+
+const emotions = {
+  chat: 'curious',
+  send: 'excited',
+  docs: 'focused',
+  dashboard: 'impressed',
+  features: 'curious',
+  projects: 'happy',
+  about: 'friendly',
+  navigation: 'curious',
 }
 
 function getMessage(target) {
@@ -73,17 +79,22 @@ function getMessage(target) {
 
 export default function CursorCompanion() {
   const robotRef = useRef(null)
+  const characterRef = useRef(null)
   const bubbleRef = useRef(null)
   const pointerRef = useRef({ x: -120, y: -120 })
   const positionRef = useRef({ x: -120, y: -120, vx: 0, vy: 0 })
   const frameRef = useRef(0)
   const hideTimerRef = useRef(0)
   const cooldownTimerRef = useRef(0)
+  const blinkTimerRef = useRef(0)
+  const blinkResetRef = useRef(0)
   const busyRef = useRef(false)
   const lastTargetRef = useRef(null)
   const messageIndexRef = useRef({})
   const [message, setMessage] = useState('')
   const [visible, setVisible] = useState(false)
+  const [emotion, setEmotion] = useState('idle')
+  const [blinking, setBlinking] = useState(false)
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -105,8 +116,16 @@ export default function CursorCompanion() {
       position.y += position.vy
 
       const tilt = Math.max(-8, Math.min(8, position.vx * 0.45))
+      const lookX = Math.max(-5, Math.min(5, (pointer.x - position.x) * 0.035))
+      const lookY = Math.max(-3, Math.min(3, (pointer.y - position.y) * 0.025))
+
       if (robotRef.current) {
         robotRef.current.style.transform = `translate3d(${position.x + 50}px, ${position.y + 30}px, 0) rotate(${tilt}deg)`
+      }
+      if (characterRef.current) {
+        characterRef.current.style.setProperty('--look-x', `${lookX}px`)
+        characterRef.current.style.setProperty('--look-y', `${lookY}px`)
+        characterRef.current.style.setProperty('--head-turn', `${Math.max(-12, Math.min(12, (pointer.x - position.x) * 0.025))}deg`)
       }
       if (bubbleRef.current) {
         const bubbleX = Math.max(12, Math.min(window.innerWidth - 236, position.x + 82))
@@ -136,6 +155,7 @@ export default function CursorCompanion() {
       const index = messageIndexRef.current[key] || 0
       setMessage(options[index % options.length])
       messageIndexRef.current[key] = index + 1
+      setEmotion(emotions[key] || 'curious')
       busyRef.current = true
       setVisible(true)
 
@@ -143,6 +163,7 @@ export default function CursorCompanion() {
       window.clearTimeout(cooldownTimerRef.current)
       hideTimerRef.current = window.setTimeout(() => {
         setVisible(false)
+        setEmotion('idle')
         cooldownTimerRef.current = window.setTimeout(() => {
           busyRef.current = false
         }, 1000)
@@ -158,6 +179,15 @@ export default function CursorCompanion() {
       }
     }
 
+    function scheduleBlink() {
+      blinkTimerRef.current = window.setTimeout(() => {
+        setBlinking(true)
+        blinkResetRef.current = window.setTimeout(() => setBlinking(false), 145)
+        scheduleBlink()
+      }, 2600 + Math.random() * 2600)
+    }
+
+    scheduleBlink()
     window.addEventListener('pointermove', handlePointerMove, { passive: true })
     document.addEventListener('pointerover', handlePointerOver, true)
     document.addEventListener('pointerout', handlePointerOut, true)
@@ -171,22 +201,39 @@ export default function CursorCompanion() {
       window.cancelAnimationFrame(frameRef.current)
       window.clearTimeout(hideTimerRef.current)
       window.clearTimeout(cooldownTimerRef.current)
+      window.clearTimeout(blinkTimerRef.current)
+      window.clearTimeout(blinkResetRef.current)
     }
   }, [])
 
   return (
     <div className="cursor-companion" aria-hidden="true">
       <div ref={robotRef} className="cursor-companion-robot">
-        <span className="companion-antenna" />
-        <span className="companion-head">
-          <i />
-          <i />
-        </span>
-        <span className="companion-body">
-          <i />
-        </span>
-        <span className="companion-thruster companion-thruster-left" />
-        <span className="companion-thruster companion-thruster-right" />
+        <div ref={characterRef} className={`companion-character emotion-${emotion} ${blinking ? 'is-blinking' : ''}`}>
+          <span className="companion-ground-shadow" />
+          <span className="companion-backpack" />
+          <span className="companion-leg companion-leg-back" />
+          <span className="companion-leg companion-leg-front" />
+          <span className="companion-body">
+            <span className="companion-chest-light" />
+            <span className="companion-body-panel" />
+          </span>
+          <span className="companion-neck" />
+          <span className="companion-head">
+            <span className="companion-ear" />
+            <span className="companion-face">
+              <i className="companion-eye companion-eye-back" />
+              <i className="companion-eye companion-eye-front" />
+              <i className="companion-mouth" />
+              <i className="companion-cheek" />
+            </span>
+            <span className="companion-head-cap" />
+            <span className="companion-antenna" />
+          </span>
+          <span className="companion-arm companion-arm-back" />
+          <span className="companion-arm companion-arm-front" />
+          <span className="companion-thruster" />
+        </div>
       </div>
       <div ref={bubbleRef} className={`companion-bubble ${visible && message ? 'is-visible' : ''}`}>
         <span className="companion-bubble-label">QUASAR // GUIDE</span>
