@@ -475,3 +475,122 @@
 .cursor-companion-robot {
   z-index: 1;
 }
+
+
+.pose-hover .companion-leg-front,
+.pose-hover .companion-leg-back {
+  transition: transform 650ms cubic-bezier(.2,.75,.25,1);
+}
+
+.pose-float-sit {
+  animation: companion-float-sit 2.8s ease-in-out infinite !important;
+}
+
+.pose-float-sit .companion-leg-front {
+  transform: translateZ(7px) rotate(-78deg) translateY(-1px);
+  transition: transform 700ms cubic-bezier(.2,.75,.25,1);
+}
+
+.pose-float-sit .companion-leg-back {
+  transform: translateZ(-4px) rotate(-66deg) translateY(-2px);
+  transition: transform 700ms cubic-bezier(.2,.75,.25,1);
+}
+
+.pose-float-sit .companion-arm-front {
+  transform: rotate(-48deg) translateZ(8px);
+  animation: companion-sit-arm 2.8s ease-in-out infinite;
+}
+
+.pose-float-sit .companion-arm-back {
+  transform: rotate(42deg) translateZ(-5px);
+}
+
+.pose-float-sit .companion-ground-shadow {
+  opacity: .12;
+  transform: translateY(16px) scale(.48);
+}
+
+.pose-acrobat {
+  animation: companion-acrobat 1100ms cubic-bezier(.22,.7,.25,1) both;
+}
+
+.pose-acrobat .companion-arm-front {
+  transform: rotate(-105deg) translateZ(8px);
+}
+
+.pose-acrobat .companion-arm-back {
+  transform: rotate(92deg) translateZ(-5px);
+}
+
+.pose-acrobat .companion-leg-front {
+  transform: translateZ(5px) rotate(95deg);
+}
+
+.pose-acrobat .companion-leg-back {
+  transform: translateZ(-4px) rotate(-75deg);
+}
+
+.pose-standing .companion-leg-front {
+  transform: translateZ(5px) rotate(5deg);
+}
+
+.pose-standing .companion-leg-back {
+  transform: translateZ(-4px) rotate(-3deg);
+}
+
+.pose-standing .companion-arm-front {
+  transform: rotate(-8deg) translateZ(7px);
+  animation: companion-arm-float 3.1s ease-in-out infinite;
+}
+
+.pose-standing .companion-arm-back {
+  transform: rotate(10deg) translateZ(-5px);
+}
+
+.pose-standing .companion-ground-shadow {
+  opacity: .55;
+  transform: translateY(5px) scale(1);
+}
+
+@keyframes companion-float-sit {
+  0%, 100% { transform: translateY(-1px) rotateZ(-5deg) rotateX(4deg); }
+  50% { transform: translateY(-9px) rotateZ(5deg) rotateX(-3deg); }
+}
+
+@keyframes companion-sit-arm {
+  0%, 100% { transform: rotate(-48deg) translateZ(8px); }
+  50% { transform: rotate(-57deg) translateZ(8px) translateY(-2px); }
+}
+
+@keyframes companion-acrobat {
+  0% { transform: translateY(0) rotateZ(0deg) scale(1); }
+  45% { transform: translateY(-10px) rotateZ(190deg) scale(1.08); }
+  100% { transform: translateY(-3px) rotateZ(360deg) scale(1); }
+}
+
+.companion-character.is-darting {
+  animation: companion-superman-flight 720ms cubic-bezier(.12,.78,.18,1) both !important;
+  filter: drop-shadow(0 0 9px rgba(86, 224, 255, .42));
+}
+
+.companion-character.is-darting .companion-arm-front {
+  transform: rotate(-88deg) translateZ(8px) translateY(-5px) !important;
+}
+
+.companion-character.is-darting .companion-arm-back {
+  transform: rotate(-72deg) translateZ(-5px) translateY(-3px) !important;
+}
+
+.companion-character.is-darting .companion-leg-front {
+  transform: translateZ(5px) rotate(82deg) !important;
+}
+
+.companion-character.is-darting .companion-leg-back {
+  transform: translateZ(-4px) rotate(72deg) !important;
+}
+
+.companion-character.is-darting .companion-thruster {
+  opacity: 1;
+  filter: blur(2.5px);
+  transform: rotate(180deg) scaleY(2.1);
+}
