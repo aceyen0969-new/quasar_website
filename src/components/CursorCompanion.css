@@ -432,3 +432,46 @@
     display: none;
   }
 }
+
+
+.companion-character.is-darting {
+  animation: companion-superman-flight 520ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.companion-character.is-darting .companion-arm-front {
+  transform: rotate(-72deg) translateZ(8px) translateY(-3px);
+  animation: none;
+}
+
+.companion-character.is-darting .companion-arm-back {
+  transform: rotate(-58deg) translateZ(-5px) translateY(-2px);
+}
+
+.companion-character.is-darting .companion-leg-front {
+  transform: translateZ(5px) rotate(76deg);
+}
+
+.companion-character.is-darting .companion-leg-back {
+  transform: translateZ(-4px) rotate(64deg);
+}
+
+.companion-character.is-darting .companion-thruster {
+  opacity: 1;
+  filter: blur(2px);
+  transform: rotate(180deg) scaleY(1.8);
+}
+
+@keyframes companion-superman-flight {
+  0% { transform: translateY(0) rotateZ(var(--flight-bank)) scale(1); }
+  35% { transform: translateY(-5px) rotateZ(58deg) scale(1.06); }
+  100% { transform: translateY(-2px) rotateZ(52deg) scale(1.04); }
+}
+
+.companion-bubble {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cursor-companion-robot {
+  z-index: 1;
+}
