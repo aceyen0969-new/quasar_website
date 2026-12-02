@@ -868,3 +868,10 @@
     padding-left: 108px;
   }
 }
+
+
+@media (hover: none), (pointer: coarse) {
+  .mobile-presenter {
+    display: flex;
+  }
+}
