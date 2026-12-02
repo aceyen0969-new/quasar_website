@@ -112,18 +112,18 @@ export default function CursorCompanion() {
       const pointer = pointerRef.current
 
       if (!sideSwitchRef.current) sideSwitchRef.current = timestamp
-      if (timestamp - sideSwitchRef.current > 3800) {
+      if (timestamp - sideSwitchRef.current > 4800) {
         sideRef.current *= -1
         sideSwitchRef.current = timestamp
       }
 
-      const targetX = pointer.x + sideRef.current * 72
-      const targetY = pointer.y + 24
+      const targetX = pointer.x + sideRef.current * 84
+      const targetY = pointer.y + 30
       const dx = targetX - position.x
       const dy = targetY - position.y
 
-      position.vx = (position.vx + dx * 0.024) * 0.88
-      position.vy = (position.vy + dy * 0.024) * 0.88
+      position.vx = (position.vx + dx * 0.015) * 0.91
+      position.vy = (position.vy + dy * 0.015) * 0.91
       position.x += position.vx
       position.y += position.vy
 
@@ -132,8 +132,8 @@ export default function CursorCompanion() {
       const darting = pointerSpeed > 1.05
       pointer.vx *= 0.9
       pointer.vy *= 0.9
-      const bank = Math.max(-22, Math.min(22, position.vx * 1.25))
-      const pitch = Math.max(-12, Math.min(12, -position.vy * 0.8))
+      const bank = Math.max(-22, Math.min(22, position.vx * 0.95))
+      const pitch = Math.max(-12, Math.min(12, -position.vy * 0.65))
       const lookX = Math.max(-5, Math.min(5, (pointer.x - position.x) * 0.035))
       const lookY = Math.max(-3, Math.min(3, (pointer.y - position.y) * 0.025))
 
@@ -151,12 +151,10 @@ export default function CursorCompanion() {
       if (bubbleRef.current) {
         const bubbleWidth = bubbleRef.current.offsetWidth || 220
         const bubbleHeight = bubbleRef.current.offsetHeight || 64
-        const bubbleX = sideRef.current > 0
-          ? pointer.x - bubbleWidth - 28
-          : pointer.x + 28
-        const bubbleY = Math.max(12, Math.min(window.innerHeight - bubbleHeight - 12, pointer.y - bubbleHeight - 18))
+        const bubbleX = pointer.x - bubbleWidth / 2
+        const bubbleY = pointer.y - bubbleHeight - 34
         bubbleRef.current.style.left = `${Math.max(12, Math.min(window.innerWidth - bubbleWidth - 12, bubbleX))}px`
-        bubbleRef.current.style.top = `${bubbleY}px`
+        bubbleRef.current.style.top = `${Math.max(12, Math.min(window.innerHeight - bubbleHeight - 12, bubbleY))}px`
       }
 
       frameRef.current = window.requestAnimationFrame(animate)
