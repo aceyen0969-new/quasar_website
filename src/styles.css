@@ -1,26 +1,26 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   color: #f3f2ff;
-  background: #080914;
+  background: #080b0f;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
-  --bg: #080914;
-  --panel: #101120;
-  --panel-light: #151629;
-  --text: #f3f2ff;
-  --muted: #9293ad;
-  --purple: #9b7bff;
-  --blue: #6b9dff;
-  --line: rgba(177, 174, 226, 0.14);
+  --bg: #080b0f;
+  --panel: #101820;
+  --panel-light: #17232d;
+  --text: #e9f1f5;
+  --muted: #91a2ad;
+  --purple: #6fe6f7;
+  --blue: #55b9d2;
+  --line: rgba(145, 207, 224, 0.14);
   --mono: 'DM Mono', monospace;
-  --display: 'Space Grotesk', sans-serif;
+  --display: 'Rajdhani', sans-serif;
 }
 
 * {
@@ -2757,4 +2757,178 @@ button:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .chat-thinking-dots i { animation: none; opacity: .7; }
+}
+
+
+:root {
+  color-scheme: dark;
+  --bg: #080b0f;
+  --panel: #101820;
+  --panel-light: #17232d;
+  --text: #e9f1f5;
+  --muted: #91a2ad;
+  --purple: #6fe6f7;
+  --blue: #55b9d2;
+  --line: rgba(145, 207, 224, 0.14);
+  --mono: 'DM Mono', monospace;
+  --display: 'Rajdhani', sans-serif;
+}
+
+body {
+  background-color: #080b0f;
+  color: #e9f1f5;
+}
+
+h1, h2, h3, h4, .brand, .chat-topbar h1 {
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: .01em;
+}
+
+.hero h1 {
+  font-size: clamp(58px, 6vw, 76px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.brand-mark {
+  background: linear-gradient(140deg, #b4f7ff, #4ac6df 58%, #17677e);
+  box-shadow: 0 0 24px rgba(79, 218, 241, .2);
+}
+
+.button-primary, .chat-send-button {
+  color: #041116;
+  background: linear-gradient(115deg, #9af3ff, #46c7e1);
+  box-shadow: 0 8px 28px rgba(61, 199, 226, .16);
+}
+
+.button-primary:hover {
+  background: linear-gradient(115deg, #c4f8ff, #6cddf1);
+}
+
+.main-nav .nav-cta {
+  color: #c8f8ff;
+  border-color: rgba(105, 223, 244, .3);
+  background: rgba(57, 179, 205, .08);
+}
+
+.nav-cta:hover, .button-secondary:hover {
+  border-color: rgba(105, 223, 244, .55);
+}
+
+.hero-art::before {
+  background: radial-gradient(circle, rgba(43, 191, 218, .16), transparent 69%);
+}
+
+.orbit {
+  border-color: rgba(123, 225, 241, .2);
+}
+
+.orbit-three {
+  border-color: rgba(75, 187, 216, .17);
+}
+
+.core-glow {
+  background: #32c9e6;
+  opacity: .2;
+}
+
+.core {
+  background: linear-gradient(140deg, #d5fbff 0%, #55d4ec 45%, #176c87 100%);
+  border-color: rgba(216, 251, 255, .58);
+  box-shadow: 0 0 0 12px rgba(90, 219, 241, .06), 0 0 70px rgba(54, 195, 224, .32), inset 0 1px 1px rgba(255,255,255,.5);
+  animation: quasar-core-drift 8.5s ease-in-out infinite;
+}
+
+.core span {
+  color: #08202a;
+  text-shadow: 0 2px 12px rgba(255,255,255,.28);
+}
+
+.orbit-one {
+  animation: quasar-orbit-one 17s ease-in-out infinite;
+}
+
+.orbit-two {
+  animation: quasar-orbit-two 21s ease-in-out infinite;
+}
+
+.orbit-three {
+  animation: quasar-orbit-three 25s ease-in-out infinite;
+}
+
+.core-glow {
+  animation: quasar-glow 6s ease-in-out infinite;
+}
+
+.floating-chip {
+  border-color: rgba(105, 216, 238, .2);
+  background: rgba(10, 20, 28, .9);
+  color: #d4f1f6;
+}
+
+.chip-side, .chip-side span, .chip-symbol, .art-star {
+  color: #79e6f7;
+}
+
+.feature-card {
+  background: linear-gradient(145deg, rgba(19, 31, 40, .92), rgba(10, 17, 23, .86));
+}
+
+.feature-card:hover {
+  border-color: rgba(100, 218, 240, .36);
+}
+
+.feature-icon {
+  border-color: rgba(105, 218, 239, .25);
+  background: rgba(69, 190, 216, .09);
+  color: #9ceefa;
+}
+
+.trust-divider, .footnote-line {
+  background: #5bd6ed;
+}
+
+.docs-cta {
+  background: linear-gradient(135deg, rgba(16, 34, 44, .96), rgba(9, 17, 24, .96));
+}
+
+.chat-composer:focus-within {
+  border-color: rgba(105, 223, 244, .58);
+}
+
+.chat-send-button {
+  border: 0;
+}
+
+@keyframes quasar-core-drift {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-8deg); }
+  25% { transform: translate(calc(-50% + 10px), calc(-50% - 13px)) rotate(-2deg); }
+  50% { transform: translate(calc(-50% - 8px), calc(-50% + 7px)) rotate(5deg); }
+  75% { transform: translate(calc(-50% + 5px), calc(-50% + 12px)) rotate(1deg); }
+}
+
+@keyframes quasar-orbit-one {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-25deg); }
+  50% { transform: translate(calc(-50% + 5px), calc(-50% - 4px)) rotate(-18deg); }
+}
+
+@keyframes quasar-orbit-two {
+  0%, 100% { transform: translate(-50%, -50%) rotate(52deg); }
+  50% { transform: translate(calc(-50% - 5px), calc(-50% + 4px)) rotate(60deg); }
+}
+
+@keyframes quasar-orbit-three {
+  0%, 100% { transform: translate(-50%, -50%) rotate(29deg); }
+  50% { transform: translate(calc(-50% + 4px), calc(-50% + 5px)) rotate(21deg); }
+}
+
+@keyframes quasar-glow {
+  0%, 100% { opacity: .16; transform: translate(-50%, -50%) scale(.94); }
+  50% { opacity: .28; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core, .orbit-one, .orbit-two, .orbit-three, .core-glow {
+    animation: none;
+  }
 }
