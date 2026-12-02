@@ -129,6 +129,9 @@ function Header({ isAuthenticated = false }) {
           >
             Documentation
           </NavLink>
+          <NavLink to="/chat" onClick={() => setMenuOpen(false)}>
+            AI Chat
+          </NavLink>
           <NavLink to="/dashboard" onClick={() => setMenuOpen(false)}>
             Dashboard
           </NavLink>
@@ -487,6 +490,154 @@ function DocsPage({ isAuthenticated }) {
   )
 }
 
+function ChatPage() {
+  const [messages, setMessages] = useState([])
+  const [input, setInput] = useState('')
+  const [conversationId, setConversationId] = useState('')
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const endRef = useRef(null)
+  const storageKey = 'quasar_public_chat_v1'
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.sessionStorage.getItem(storageKey) || '{}')
+      if (Array.isArray(saved.messages)) setMessages(saved.messages)
+      if (typeof saved.conversationId === 'string') setConversationId(saved.conversationId)
+    } catch {
+      window.sessionStorage.removeItem(storageKey)
+    }
+  }, [])
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+  }, [messages, sending])
+
+  useEffect(() => {
+    window.sessionStorage.setItem(storageKey, JSON.stringify({ messages, conversationId }))
+  }, [messages, conversationId])
+
+  async function sendMessage(event) {
+    event.preventDefault()
+    const message = input.trim()
+    if (!message || sending) return
+    setInput('')
+    setError('')
+    setMessages((current) => [...current, { role: 'user', content: message }])
+    setSending(true)
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/website-chat`, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        body: JSON.stringify({ message, ...(conversationId ? { conversationId } : {}) }),
+      })
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(result.error || 'Quasar could not answer right now.')
+      if (typeof result.answer !== 'string' || !result.answer.trim()) {
+        throw new Error('Quasar returned an empty response. Please try again.')
+      }
+      setConversationId(result.conversationId || conversationId)
+      setMessages((current) => [...current, { role: 'assistant', content: result.answer }])
+    } catch (requestError) {
+      setError(requestError.message || 'Something went wrong. Please try again.')
+    } finally {
+      setSending(false)
+    }
+  }
+
+  function startNewChat() {
+    setMessages([])
+    setConversationId('')
+    setInput('')
+    setError('')
+    window.sessionStorage.removeItem(storageKey)
+  }
+
+  async function copyMessage(content) {
+    try {
+      await navigator.clipboard.writeText(content)
+    } catch {
+      setError('Clipboard access is unavailable in this browser.')
+    }
+  }
+
+  return (
+    <>
+      <Header />
+      <main className="chat-page">
+        <section className="chat-shell">
+          <aside className="chat-sidebar">
+            <div className="chat-sidebar-heading">
+              <span className="eyebrow">WORKSPACE</span>
+              <button type="button" className="chat-new-button" onClick={startNewChat}>＋ New chat</button>
+            </div>
+            <div className="chat-sidebar-card">
+              <span className="chat-sidebar-icon">✦</span>
+              <strong>Quasar AI</strong>
+              <p>Your assistant for questions, projects, and the Quasar ecosystem.</p>
+            </div>
+            <div className="chat-sidebar-foot">
+              <span className="status-dot" />
+              Gemini is the currently confirmed working provider
+            </div>
+          </aside>
+          <section className="chat-main" aria-label="Quasar AI chat">
+            <header className="chat-topbar">
+              <div>
+                <div className="eyebrow">QUASAR ASSISTANT</div>
+                <h1>Let's figure it out.</h1>
+              </div>
+              <button type="button" className="chat-clear-button" onClick={startNewChat} disabled={!messages.length && !error}>New conversation</button>
+            </header>
+            <div className="chat-transcript" aria-live="polite">
+              {!messages.length && (
+                <div className="chat-welcome">
+                  <div className="chat-welcome-mark">Q</div>
+                  <h2>What can I help you with?</h2>
+                  <p>Ask about Quasar, development, technology, or anything you're curious about.</p>
+                  <div className="chat-suggestions">
+                    {['What is Quasar?', 'Explain how AI fallback works', 'Help me plan a Discord bot'].map((suggestion) => (
+                      <button type="button" key={suggestion} onClick={() => setInput(suggestion)}>{suggestion}<span>↗</span></button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {messages.map((message, index) => (
+                <article className={`chat-message chat-message-${message.role}`} key={`${message.role}-${index}`}>
+                  <span className="chat-avatar">{message.role === 'assistant' ? 'Q' : 'YOU'}</span>
+                  <div className="chat-message-content">
+                    <div className="chat-message-label">{message.role === 'assistant' ? 'QUASAR' : 'YOU'}</div>
+                    <p>{message.content}</p>
+                    {message.role === 'assistant' && <button type="button" className="chat-copy-button" onClick={() => copyMessage(message.content)}>Copy response</button>}
+                  </div>
+                </article>
+              ))}
+              {sending && (
+                <div className="chat-thinking"><span className="chat-avatar">Q</span><div><span className="chat-message-label">QUASAR IS THINKING</span><div className="chat-thinking-dots"><i /><i /><i /></div></div></div>
+              )}
+              <div ref={endRef} />
+            </div>
+            <div className="chat-composer-wrap">
+              {error && <p className="chat-error" role="alert">{error}</p>}
+              <form className="chat-composer" onSubmit={sendMessage}>
+                <textarea value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(event) } }} placeholder="Message Quasar..." rows={2} maxLength={1200} disabled={sending} aria-label="Message Quasar" />
+                <div className="chat-composer-bottom">
+                  <span>Enter to send · Shift + Enter for a new line</span>
+                  <button type="submit" className="chat-send-button" disabled={sending || !input.trim()}>{sending ? 'Sending…' : 'Send'} <span>↑</span></button>
+                </div>
+              </form>
+              <p className="chat-disclaimer">Quasar can make mistakes. Check important information.</p>
+            </div>
+          </section>
+        </section>
+      </main>
+      <Footer />
+    </>
+  )
+}
+
 function Footer() {
   return (
     <footer className="site-footer">
@@ -658,6 +809,7 @@ export default function App() {
           />
         }
       />
+      <Route path="/chat" element={<ChatPage />} />
       <Route
         path="/dashboard"
         element={
