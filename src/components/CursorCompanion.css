@@ -23,7 +23,7 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  animation: companion-hover 2.8s ease-in-out infinite;
+  animation: companion-hover 3.6s ease-in-out infinite;
   --look-x: 0px;
   --look-y: 0px;
   --head-turn: 0deg;
@@ -133,7 +133,7 @@
   box-shadow: inset 2px 2px 4px rgba(255,255,255,.55), inset -4px -3px 6px rgba(0,0,0,.38), 2px 4px 7px rgba(0,0,0,.32);
   transform: translateZ(8px) rotateY(var(--head-turn));
   transform-origin: 52% 75%;
-  transition: transform 180ms ease-out;
+  transition: transform 240ms ease-out;
 }
 
 .companion-head::before {
@@ -200,7 +200,7 @@
   background: #9af4ff;
   box-shadow: 0 0 7px 1px rgba(73, 222, 248, .9);
   transform: translate(var(--look-x), var(--look-y));
-  transition: height 100ms ease, transform 90ms linear;
+  transition: height 140ms ease, transform 140ms ease-out;
 }
 
 .companion-eye-back { left: 10px; opacity: .78; }
@@ -372,7 +372,7 @@
 
 @keyframes companion-hover {
   0%, 100% { transform: translateY(0) rotateX(2deg) rotateZ(var(--flight-bank)); }
-  50% { transform: translateY(-7px) rotateX(-3deg) rotateZ(var(--flight-bank)); }
+  50% { transform: translateY(-5px) rotateX(-2deg) rotateZ(var(--flight-bank)); }
 }
 
 @keyframes companion-signal {
@@ -411,7 +411,7 @@
   opacity: 0;
   visibility: hidden;
   transform: scale(.94);
-  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+  transition: opacity 240ms ease, transform 240ms ease, visibility 240ms;
 }
 
 .companion-bubble.is-visible {
