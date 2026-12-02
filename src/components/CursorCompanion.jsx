@@ -130,6 +130,8 @@ export default function CursorCompanion() {
       const speed = Math.min(1, Math.hypot(position.vx, position.vy) / 18)
       const pointerSpeed = Math.hypot(pointer.vx, pointer.vy)
       const darting = pointerSpeed > 1.05
+      pointer.vx *= 0.9
+      pointer.vy *= 0.9
       const bank = Math.max(-22, Math.min(22, position.vx * 1.25))
       const pitch = Math.max(-12, Math.min(12, -position.vy * 0.8))
       const lookX = Math.max(-5, Math.min(5, (pointer.x - position.x) * 0.035))
