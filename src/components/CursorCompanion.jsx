@@ -78,6 +78,8 @@ export default function CursorCompanion() {
   const positionRef = useRef({ x: -120, y: -120, vx: 0, vy: 0 })
   const frameRef = useRef(0)
   const hideTimerRef = useRef(0)
+  const cooldownTimerRef = useRef(0)
+  const busyRef = useRef(false)
   const lastTargetRef = useRef(null)
   const messageIndexRef = useRef({})
   const [message, setMessage] = useState('')
@@ -124,7 +126,7 @@ export default function CursorCompanion() {
     function handlePointerOver(event) {
       if (event.pointerType && event.pointerType !== 'mouse') return
       const target = event.target instanceof Element ? event.target : null
-      if (!target) return
+      if (!target || busyRef.current) return
 
       const key = getMessage(target)
       if (!key || lastTargetRef.current === key) return
@@ -134,9 +136,17 @@ export default function CursorCompanion() {
       const index = messageIndexRef.current[key] || 0
       setMessage(options[index % options.length])
       messageIndexRef.current[key] = index + 1
+      busyRef.current = true
       setVisible(true)
+
       window.clearTimeout(hideTimerRef.current)
-      hideTimerRef.current = window.setTimeout(() => setVisible(false), 3600)
+      window.clearTimeout(cooldownTimerRef.current)
+      hideTimerRef.current = window.setTimeout(() => {
+        setVisible(false)
+        cooldownTimerRef.current = window.setTimeout(() => {
+          busyRef.current = false
+        }, 1000)
+      }, 3000)
     }
 
     function handlePointerOut(event) {
@@ -160,6 +170,7 @@ export default function CursorCompanion() {
       document.removeEventListener('pointerout', handlePointerOut, true)
       window.cancelAnimationFrame(frameRef.current)
       window.clearTimeout(hideTimerRef.current)
+      window.clearTimeout(cooldownTimerRef.current)
     }
   }, [])
 
