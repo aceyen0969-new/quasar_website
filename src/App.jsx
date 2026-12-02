@@ -11,9 +11,15 @@ import {
   useNavigate,
 } from 'react-router-dom'
 import { docsPages } from './data/docs'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 
 const SESSION_KEY = 'quasar_session_token'
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+
+function normalizeMarkdown(content) {
+  return content.replace(/\\([*_#+.!>-])/g, '$1')
+}
 
 const features = [
   {
@@ -609,7 +615,7 @@ function ChatPage() {
                   <span className="chat-avatar">{message.role === 'assistant' ? 'Q' : 'YOU'}</span>
                   <div className="chat-message-content">
                     <div className="chat-message-label">{message.role === 'assistant' ? 'QUASAR' : 'YOU'}</div>
-                    <p>{message.content}</p>
+                    <div className="chat-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]}>{normalizeMarkdown(message.content)}</ReactMarkdown></div>
                     {message.role === 'assistant' && <button type="button" className="chat-copy-button" onClick={() => copyMessage(message.content)}>Copy response</button>}
                   </div>
                 </article>
