@@ -97,6 +97,7 @@ export default function CursorCompanion() {
   const [visible, setVisible] = useState(false)
   const [emotion, setEmotion] = useState('idle')
   const [blinking, setBlinking] = useState(false)
+  const [pose, setPose] = useState('hover')
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -129,7 +130,8 @@ export default function CursorCompanion() {
 
       const speed = Math.min(1, Math.hypot(position.vx, position.vy) / 18)
       const pointerSpeed = Math.hypot(pointer.vx, pointer.vy)
-      const darting = pointerSpeed > 1.05
+      if (pointerSpeed > 0.55) pointer.dartUntil = timestamp + 720
+      const darting = timestamp < (pointer.dartUntil || 0)
       pointer.vx *= 0.9
       pointer.vy *= 0.9
       const bank = Math.max(-22, Math.min(22, position.vx * 0.95))
@@ -218,6 +220,12 @@ export default function CursorCompanion() {
     }
 
     scheduleBlink()
+    const poseCycle = ['hover', 'float-sit', 'acrobat', 'hover', 'standing', 'hover']
+    let poseIndex = 0
+    const poseTimer = window.setInterval(() => {
+      poseIndex = (poseIndex + 1) % poseCycle.length
+      setPose(poseCycle[poseIndex])
+    }, 4300)
     window.addEventListener('pointermove', handlePointerMove, { passive: true })
     document.addEventListener('pointerover', handlePointerOver, true)
     document.addEventListener('pointerout', handlePointerOut, true)
@@ -233,13 +241,14 @@ export default function CursorCompanion() {
       window.clearTimeout(cooldownTimerRef.current)
       window.clearTimeout(blinkTimerRef.current)
       window.clearTimeout(blinkResetRef.current)
+      window.clearInterval(poseTimer)
     }
   }, [])
 
   return (
     <div className="cursor-companion" aria-hidden="true">
       <div ref={robotRef} className="cursor-companion-robot">
-        <div ref={characterRef} className={`companion-character emotion-${emotion} ${blinking ? 'is-blinking' : ''}`}>
+        <div ref={characterRef} className={`companion-character pose-${pose} emotion-${emotion} ${blinking ? 'is-blinking' : ''}`}>
           <span className="companion-ground-shadow" />
           <span className="companion-backpack" />
           <span className="companion-leg companion-leg-back" />
