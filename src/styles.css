@@ -2939,6 +2939,16 @@ h1, h2, h3, h4, .brand, .chat-topbar h1 {
   body *,
   #root,
   #root * {
-    cursor: crosshair !important;
+    cursor: url('/quasar-cursor.svg') 7 5, auto !important;
+  }
+
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea,
+  label {
+    cursor: url('/quasar-cursor.svg') 7 5, pointer !important;
   }
 }
