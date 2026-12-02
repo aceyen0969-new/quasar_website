@@ -120,14 +120,14 @@
   line-height: 1.45;
   opacity: 0;
   visibility: hidden;
-  transform: translate3d(-999px, -999px, 0) scale(.94);
+  transform: scale(.94);
   transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
 }
 
 .companion-bubble.is-visible {
   opacity: 1;
   visibility: visible;
-  transform: translate3d(-999px, -999px, 0) scale(1);
+  transform: scale(1);
 }
 
 .companion-bubble-label {
