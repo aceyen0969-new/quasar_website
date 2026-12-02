@@ -277,8 +277,8 @@ export default function CursorCompanion() {
   }, [])
 
   return (
-    <div className="cursor-companion" aria-hidden="true">
-      <div ref={robotRef} className="cursor-companion-robot">
+    <div className="cursor-companion">
+      <div ref={robotRef} className="cursor-companion-robot" aria-hidden="true">
         <div ref={characterRef} className={`companion-character pose-${pose} emotion-${emotion} ${blinking ? 'is-blinking' : ''}`}>
           <span className="companion-ground-shadow" />
           <span className="companion-backpack" />
@@ -305,11 +305,11 @@ export default function CursorCompanion() {
           <span className="companion-thruster" />
         </div>
       </div>
-      <div ref={bubbleRef} className={`companion-bubble ${visible && message ? 'is-visible' : ''}`}>
+      <div ref={bubbleRef} className={`companion-bubble ${visible && message ? 'is-visible' : ''}`} aria-hidden="true">
         <span className="companion-bubble-label">QUASAR // GUIDE</span>
         <span>{message || 'Systems online. Following your lead.'}</span>
       </div>
-      <div className={`mobile-presenter ${presenterVisible ? 'is-visible' : ''}`}>
+      <a href="/chat" className={`mobile-presenter ${presenterVisible ? 'is-visible' : ''}`} aria-label="Open Quasar AI chat">
         <div className="mobile-presenter-heading">
           <span className="mobile-presenter-status" />
           <span>QUASAR LIVE</span>
@@ -330,8 +330,8 @@ export default function CursorCompanion() {
           <span className="mobile-presenter-hand mobile-presenter-hand-left" />
           <span className="mobile-presenter-hand mobile-presenter-hand-right" />
         </div>
-        <span className="mobile-presenter-caption">Here to help</span>
-      </div>
+        <span className="mobile-presenter-caption">Tap to chat</span>
+      </a>
     </div>
   )
 }
