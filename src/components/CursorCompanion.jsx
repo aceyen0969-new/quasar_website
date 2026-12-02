@@ -110,26 +110,31 @@ export default function CursorCompanion() {
       const pointer = pointerRef.current
       const dx = pointer.x - position.x
       const dy = pointer.y - position.y
-      position.vx = (position.vx + dx * 0.035) * 0.84
-      position.vy = (position.vy + dy * 0.035) * 0.84
+
+      position.vx = (position.vx + dx * 0.024) * 0.88
+      position.vy = (position.vy + dy * 0.024) * 0.88
       position.x += position.vx
       position.y += position.vy
 
-      const tilt = Math.max(-8, Math.min(8, position.vx * 0.45))
+      const speed = Math.min(1, Math.hypot(position.vx, position.vy) / 13)
+      const bank = Math.max(-16, Math.min(16, position.vx * 1.05))
+      const pitch = Math.max(-9, Math.min(9, -position.vy * 0.65))
       const lookX = Math.max(-5, Math.min(5, (pointer.x - position.x) * 0.035))
       const lookY = Math.max(-3, Math.min(3, (pointer.y - position.y) * 0.025))
 
       if (robotRef.current) {
-        robotRef.current.style.transform = `translate3d(${position.x + 50}px, ${position.y + 30}px, 0) rotate(${tilt}deg)`
+        robotRef.current.style.transform = `translate3d(${position.x + 50}px, ${position.y + 24}px, 0) rotate(${bank}deg) rotateX(${pitch}deg)`
       }
       if (characterRef.current) {
         characterRef.current.style.setProperty('--look-x', `${lookX}px`)
         characterRef.current.style.setProperty('--look-y', `${lookY}px`)
         characterRef.current.style.setProperty('--head-turn', `${Math.max(-12, Math.min(12, (pointer.x - position.x) * 0.025))}deg`)
+        characterRef.current.style.setProperty('--flight-speed', speed.toFixed(2))
+        characterRef.current.style.setProperty('--flight-bank', `${bank * -0.35}deg`)
       }
       if (bubbleRef.current) {
         const bubbleX = Math.max(12, Math.min(window.innerWidth - 236, position.x + 82))
-        const bubbleY = Math.max(12, Math.min(window.innerHeight - 90, position.y + 36))
+        const bubbleY = Math.max(12, Math.min(window.innerHeight - 90, position.y + 30))
         bubbleRef.current.style.left = `${bubbleX}px`
         bubbleRef.current.style.top = `${bubbleY}px`
       }
