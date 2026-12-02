@@ -1,4 +1,5 @@
 import HeroArtwork from './components/HeroArtwork'
+import CursorCompanion from './components/CursorCompanion'
 import DashboardPreview from './components/DashboardPreview'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -838,5 +839,6 @@ export default function App() {
         element={<NotFound isAuthenticated={isAuthenticated} />}
       />
     </Routes>
+    <CursorCompanion />
   )
 }
