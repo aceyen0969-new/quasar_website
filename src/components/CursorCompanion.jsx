@@ -81,7 +81,7 @@ export default function CursorCompanion() {
   const robotRef = useRef(null)
   const characterRef = useRef(null)
   const bubbleRef = useRef(null)
-  const pointerRef = useRef({ x: -120, y: -120 })
+  const pointerRef = useRef({ x: -120, y: -120, vx: 0, vy: 0, lastMove: 0 })
   const positionRef = useRef({ x: -120, y: -120, vx: 0, vy: 0 })
   const frameRef = useRef(0)
   const hideTimerRef = useRef(0)
@@ -91,6 +91,8 @@ export default function CursorCompanion() {
   const busyRef = useRef(false)
   const lastTargetRef = useRef(null)
   const messageIndexRef = useRef({})
+  const sideRef = useRef(1)
+  const sideSwitchRef = useRef(0)
   const [message, setMessage] = useState('')
   const [visible, setVisible] = useState(false)
   const [emotion, setEmotion] = useState('idle')
@@ -103,27 +105,38 @@ export default function CursorCompanion() {
 
     let active = true
 
-    function animate() {
+    function animate(timestamp) {
       if (!active) return
 
       const position = positionRef.current
       const pointer = pointerRef.current
-      const dx = pointer.x - position.x
-      const dy = pointer.y - position.y
+
+      if (!sideSwitchRef.current) sideSwitchRef.current = timestamp
+      if (timestamp - sideSwitchRef.current > 3800) {
+        sideRef.current *= -1
+        sideSwitchRef.current = timestamp
+      }
+
+      const targetX = pointer.x + sideRef.current * 72
+      const targetY = pointer.y + 24
+      const dx = targetX - position.x
+      const dy = targetY - position.y
 
       position.vx = (position.vx + dx * 0.024) * 0.88
       position.vy = (position.vy + dy * 0.024) * 0.88
       position.x += position.vx
       position.y += position.vy
 
-      const speed = Math.min(1, Math.hypot(position.vx, position.vy) / 13)
-      const bank = Math.max(-16, Math.min(16, position.vx * 1.05))
-      const pitch = Math.max(-9, Math.min(9, -position.vy * 0.65))
+      const speed = Math.min(1, Math.hypot(position.vx, position.vy) / 18)
+      const pointerSpeed = Math.hypot(pointer.vx, pointer.vy)
+      const darting = pointerSpeed > 1.05
+      const bank = Math.max(-22, Math.min(22, position.vx * 1.25))
+      const pitch = Math.max(-12, Math.min(12, -position.vy * 0.8))
       const lookX = Math.max(-5, Math.min(5, (pointer.x - position.x) * 0.035))
       const lookY = Math.max(-3, Math.min(3, (pointer.y - position.y) * 0.025))
 
       if (robotRef.current) {
-        robotRef.current.style.transform = `translate3d(${position.x + 50}px, ${position.y + 24}px, 0) rotate(${bank}deg) rotateX(${pitch}deg)`
+        robotRef.current.style.transform = `translate3d(${position.x}px, ${position.y}px, 0) rotate(${bank}deg) rotateX(${pitch}deg)`
       }
       if (characterRef.current) {
         characterRef.current.style.setProperty('--look-x', `${lookX}px`)
@@ -131,11 +144,16 @@ export default function CursorCompanion() {
         characterRef.current.style.setProperty('--head-turn', `${Math.max(-12, Math.min(12, (pointer.x - position.x) * 0.025))}deg`)
         characterRef.current.style.setProperty('--flight-speed', speed.toFixed(2))
         characterRef.current.style.setProperty('--flight-bank', `${bank * -0.35}deg`)
+        characterRef.current.classList.toggle('is-darting', darting)
       }
       if (bubbleRef.current) {
-        const bubbleX = Math.max(12, Math.min(window.innerWidth - 236, position.x + 82))
-        const bubbleY = Math.max(12, Math.min(window.innerHeight - 90, position.y + 30))
-        bubbleRef.current.style.left = `${bubbleX}px`
+        const bubbleWidth = bubbleRef.current.offsetWidth || 220
+        const bubbleHeight = bubbleRef.current.offsetHeight || 64
+        const bubbleX = sideRef.current > 0
+          ? pointer.x - bubbleWidth - 28
+          : pointer.x + 28
+        const bubbleY = Math.max(12, Math.min(window.innerHeight - bubbleHeight - 12, pointer.y - bubbleHeight - 18))
+        bubbleRef.current.style.left = `${Math.max(12, Math.min(window.innerWidth - bubbleWidth - 12, bubbleX))}px`
         bubbleRef.current.style.top = `${bubbleY}px`
       }
 
@@ -144,7 +162,14 @@ export default function CursorCompanion() {
 
     function handlePointerMove(event) {
       if (event.pointerType !== 'mouse') return
-      pointerRef.current = { x: event.clientX, y: event.clientY }
+      const pointer = pointerRef.current
+      const now = performance.now()
+      const elapsed = pointer.lastMove ? Math.max(1, now - pointer.lastMove) : 16
+      pointer.vx = (event.clientX - pointer.x) / elapsed
+      pointer.vy = (event.clientY - pointer.y) / elapsed
+      pointer.x = event.clientX
+      pointer.y = event.clientY
+      pointer.lastMove = now
     }
 
     function handlePointerOver(event) {
