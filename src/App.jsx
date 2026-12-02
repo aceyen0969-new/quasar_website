@@ -796,7 +796,8 @@ export default function App() {
   }
 
   return (
-    <Routes>
+    <>
+      <Routes>
       <Route
         path="/"
         element={
@@ -838,7 +839,8 @@ export default function App() {
         path="*"
         element={<NotFound isAuthenticated={isAuthenticated} />}
       />
-    </Routes>
-    <CursorCompanion />
+      </Routes>
+      <CursorCompanion />
+    </>
   )
 }
