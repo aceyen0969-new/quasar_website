@@ -1,0 +1,144 @@
+.cursor-companion {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cursor-companion-robot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 48px;
+  transform: translate3d(-120px, -120px, 0);
+  transform-origin: 50% 55%;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .45));
+  will-change: transform;
+}
+
+.companion-antenna {
+  position: absolute;
+  width: 2px;
+  height: 8px;
+  left: 20px;
+  top: 0;
+  border-radius: 2px;
+  background: #8deeff;
+}
+
+.companion-antenna::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  left: -2px;
+  top: -4px;
+  border-radius: 50%;
+  background: #a8f4ff;
+  box-shadow: 0 0 10px #54dff7;
+}
+
+.companion-head {
+  position: absolute;
+  top: 7px;
+  left: 4px;
+  width: 34px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(163, 237, 255, .85);
+  border-radius: 11px 11px 9px 9px;
+  background: linear-gradient(145deg, #536777, #17232f 72%);
+  box-shadow: inset 0 1px 3px rgba(255,255,255,.35), 0 0 18px rgba(73,220,248,.22);
+}
+
+.companion-head i {
+  width: 5px;
+  height: 7px;
+  border-radius: 4px;
+  background: #8df3ff;
+  box-shadow: 0 0 7px #43d8f5;
+}
+
+.companion-body {
+  position: absolute;
+  top: 33px;
+  left: 12px;
+  width: 18px;
+  height: 12px;
+  border: 1px solid rgba(150, 221, 239, .6);
+  border-radius: 5px 5px 8px 8px;
+  background: linear-gradient(135deg, #637b8c, #1b2935);
+}
+
+.companion-body i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  left: 6px;
+  top: 3px;
+  border-radius: 50%;
+  background: #74eaff;
+  box-shadow: 0 0 7px #74eaff;
+}
+
+.companion-thruster {
+  position: absolute;
+  top: 37px;
+  width: 3px;
+  height: 8px;
+  border-radius: 4px;
+  background: #6fe7ff;
+  opacity: .75;
+  filter: blur(.4px);
+}
+
+.companion-thruster-left { left: 7px; }
+.companion-thruster-right { right: 7px; }
+
+.companion-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  max-width: min(220px, calc(100vw - 28px));
+  padding: 10px 12px;
+  border: 1px solid rgba(105, 220, 244, .28);
+  border-radius: 9px;
+  color: #e8faff;
+  background: rgba(8, 15, 22, .94);
+  box-shadow: 0 10px 35px rgba(0,0,0,.38), 0 0 22px rgba(71, 210, 239, .08);
+  backdrop-filter: blur(14px);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  line-height: 1.45;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-999px, -999px, 0) scale(.94);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+}
+
+.companion-bubble.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(-999px, -999px, 0) scale(1);
+}
+
+.companion-bubble-label {
+  color: #71e5fa;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-companion {
+    display: none;
+  }
+}
