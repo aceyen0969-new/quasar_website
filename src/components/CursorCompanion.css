@@ -906,3 +906,17 @@
     margin-top: 4px;
   }
 }
+
+
+@media (max-width: 760px) {
+  .mobile-presenter {
+    left: max(10px, env(safe-area-inset-left));
+    top: calc(108px + env(safe-area-inset-top));
+    bottom: auto;
+    transform: translateY(8px) scale(.96);
+  }
+
+  .mobile-presenter.is-visible {
+    transform: translateY(0) scale(1);
+  }
+}
