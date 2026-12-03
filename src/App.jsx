@@ -1,5 +1,6 @@
 import HeroArtwork from './components/HeroArtwork'
 import CursorCompanion from './components/CursorCompanion'
+import CommandPalette from './components/CommandPalette'
 import DashboardPreview from './components/DashboardPreview'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -156,6 +157,50 @@ function Header({ isAuthenticated = false }) {
   )
 }
 
+function ApiStatusWidget() {
+  const [status, setStatus] = useState('checking')
+
+  useEffect(() => {
+    let active = true
+    async function checkApi() {
+      if (!API_BASE_URL) { setStatus('unconfigured'); return }
+      const controller = new AbortController()
+      const timeout = window.setTimeout(() => controller.abort(), 5000)
+      try {
+        const response = await fetch(`${API_BASE_URL}/health`, { cache: 'no-store', signal: controller.signal })
+        if (active) setStatus(response.ok ? 'online' : 'unverified')
+      } catch {
+        if (active) setStatus('unverified')
+      } finally {
+        window.clearTimeout(timeout)
+      }
+    }
+    checkApi()
+    const interval = window.setInterval(checkApi, 60000)
+    return () => { active = false; window.clearInterval(interval) }
+  }, [])
+
+  const label = status === 'online' ? 'API RESPONDING' : status === 'checking' ? 'CHECKING API' : status === 'unconfigured' ? 'API NOT CONFIGURED' : 'API STATUS UNVERIFIED'
+  return (
+    <section className="api-status-strip section-shell" aria-label="Quasar service status">
+      <div className="api-status-intro"><span className={`api-status-light api-${status}`} /><div><strong>QUASAR SERVICE CHECK</strong><span>Automatic refresh every 60 seconds</span></div></div>
+      <div className="api-status-items"><span><i className="api-status-light api-online" /> WEBSITE <b>LOADED</b></span><span><i className={`api-status-light api-${status}`} /> API <b>{label}</b></span></div>
+    </section>
+  )
+}
+
+function ProjectShowcase() {
+  return (
+    <section className="project-showcase section-shell" id="projects">
+      <div className="section-heading"><div><div className="eyebrow">BUILT IN THE QUASAR UNIVERSE</div><h2>Projects in <span>motion.</span></h2></div><p>A glimpse at the product and the engine behind it.</p></div>
+      <div className="project-grid">
+        <article className="project-card"><div className="project-card-visual project-visual-web"><span className="project-window-dots">● ● ●</span><div className="project-mini-mark">Q</div><div className="project-mini-lines"><i/><i/><i/></div><span className="project-visual-label">WEB EXPERIENCE / 01</span></div><div className="project-card-body"><span className="project-tag">REACT · VITE · CSS</span><h3>Quasar Website</h3><p>A responsive product experience for exploring Quasar, its assistant, documentation, and server tools.</p><div className="project-card-links"><a href="https://quasar-website.onrender.com" target="_blank" rel="noreferrer">Visit website ↗</a><a href="https://github.com/aceyen0969-new/quasar_website" target="_blank" rel="noreferrer">Source ↗</a></div></div></article>
+        <article className="project-card"><div className="project-card-visual project-visual-bot"><span className="project-window-dots">● ● ●</span><div className="project-bot-glyph">✦</div><div className="project-bot-orbit orbit-a"/><div className="project-bot-orbit orbit-b"/><span className="project-visual-label">DISCORD AUTOMATION / 02</span></div><div className="project-card-body"><span className="project-tag">PYTHON · DISCORD · AI</span><h3>Quasar Discord Bot</h3><p>The community-side assistant with AI conversations, moderation utilities, server insights, and objectives.</p><div className="project-card-links"><a href="https://github.com/aceyen0969-new/Quasar" target="_blank" rel="noreferrer">Explore repository ↗</a></div></div></article>
+      </div>
+    </section>
+  )
+}
+
 function HomePage() {
   return (
     <>
@@ -199,6 +244,7 @@ function HomePage() {
           </div>
         </section>
 
+        <ApiStatusWidget />
         <section className="trust-strip">
           <Reveal className="section-shell trust-inner">
             <span>ONE PROJECT.</span>
@@ -248,6 +294,7 @@ function HomePage() {
           </div>
         </section>
 
+        <ProjectShowcase />
         <Reveal as="section" className="docs-cta section-shell">
           <div className="cta-orb" />
           <div className="eyebrow">YOUR NEXT STEP</div>
@@ -840,6 +887,7 @@ export default function App() {
         element={<NotFound isAuthenticated={isAuthenticated} />}
       />
       </Routes>
+      <CommandPalette />
       <CursorCompanion />
     </>
   )
