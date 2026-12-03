@@ -844,6 +844,7 @@ export default function App() {
 
   return (
     <>
+      <div className="page-transition" key={location.pathname}>
       <Routes>
       <Route
         path="/"
@@ -887,6 +888,7 @@ export default function App() {
         element={<NotFound isAuthenticated={isAuthenticated} />}
       />
       </Routes>
+      </div>
       <CommandPalette />
       <CursorCompanion />
     </>
