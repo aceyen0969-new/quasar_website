@@ -65,6 +65,7 @@ export default function CommandPalette() {
 
   return (
     <>
+      <div className="ambient-particle-layer" aria-hidden="true" />
       <div className="command-palette-hint" aria-hidden="true"><span>⌘</span> K</div>
       {open && <div className="command-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false) }}>
         <section className="command-dialog" role="dialog" aria-modal="true" aria-label="Quasar command palette">
