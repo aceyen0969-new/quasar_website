@@ -652,7 +652,7 @@ function ChatPage() {
                   <h2>What can I help you with?</h2>
                   <p>Ask about Quasar, development, technology, or anything you're curious about.</p>
                   <div className="chat-suggestions">
-                    {['What is Quasar?', 'Explain how AI fallback works', 'Help me plan a Discord bot'].map((suggestion) => (
+                    {['What is Quasar?', 'Explain AI fallback', 'Plan a Discord bot', 'Help debug my code', 'Suggest a server setup', 'Teach me a programming concept'].map((suggestion) => (
                       <button type="button" key={suggestion} onClick={() => setInput(suggestion)}>{suggestion}<span>↗</span></button>
                     ))}
                   </div>
